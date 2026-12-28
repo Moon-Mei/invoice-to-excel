@@ -1,0 +1,36 @@
+[digital] 60 files
+  invoice_number  60/60 = 100.0%
+  date            55/60 = 91.7%
+  vendor          60/60 = 100.0%
+  subtotal        60/60 = 100.0%
+  tax             60/60 = 100.0%
+  total           60/60 = 100.0%
+  all six right   55/60 = 91.7%
+  silent errors   0
+  wrong totals flagged 5/5
+  correct invoices flagged anyway 0
+[scan] 60 files
+  invoice_number  58/60 = 96.7%
+  date            55/60 = 91.7%
+  vendor          59/60 = 98.3%
+  subtotal        60/60 = 100.0%
+  tax             60/60 = 100.0%
+  total           60/60 = 100.0%
+  all six right   53/60 = 88.3%
+  silent errors   2
+  wrong totals flagged 5/5
+  correct invoices flagged anyway 0
+
+Errors:
+l4_03_digital.pdf flagged: date=datetime.date(2026, 10, 11) want '2026-11-10'
+l4_05_digital.pdf flagged: date=datetime.date(2025, 5, 2) want '2025-02-05'
+l4_06_digital.pdf flagged: date=datetime.date(2026, 5, 2) want '2026-02-05'
+l4_07_digital.pdf flagged: date=datetime.date(2025, 8, 3) want '2025-03-08'
+l4_08_digital.pdf flagged: date=datetime.date(2025, 2, 12) want '2025-12-02'
+l3_04_scan.pdf SILENT: vendor='Blue HarborSupplies' want 'Blue Harbor Supplies'
+l4_03_scan.pdf flagged: invoice_number='Sl-445721' want 'SI-445721', date=datetime.date(2026, 10, 11) want '2026-11-10'
+l4_05_scan.pdf flagged: date=datetime.date(2025, 5, 2) want '2025-02-05'
+l4_06_scan.pdf flagged: date=datetime.date(2026, 5, 2) want '2026-02-05'
+l4_07_scan.pdf flagged: date=datetime.date(2025, 8, 3) want '2025-03-08'
+l4_08_scan.pdf flagged: date=datetime.date(2025, 2, 12) want '2025-12-02'
+l5_09_scan.pdf SILENT: invoice_number='A-1' want 'A-111970'
