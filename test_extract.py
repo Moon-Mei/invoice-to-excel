@@ -14,6 +14,8 @@ def test_amounts():
     assert parse_amount("1.234,56 EUR") == D("1234.56")
     assert parse_amount("10% 12.00") == D("12.00")
     assert parse_amount("n/a") is None
+    assert parse_amount("-$100.00") == parse_amount("(100.00)") == D("-100.00")
+    assert parse_amount("1,234.5") is None
 
 
 def test_dates():
@@ -29,6 +31,7 @@ def test_labels():
     assert _find_label("Total: 10.00")[0] == "total"
     assert _find_label("Tax ID: 123") is None
     assert _find_label("Due Date: 2026-01-01") is None
+    assert _find_label("Date due: 2026-01-01") is None
     assert _find_label("Total items: 3") is None
 
 

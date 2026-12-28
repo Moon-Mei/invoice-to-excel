@@ -45,13 +45,19 @@ The five digital misses are day/month dates read as month/day. All five were fla
 | Digital | 25% | 0 of 60 |
 | Scan | 25% | 0 of 60 |
 
-So on a new supplier, expect to add label wording before relying on it. In these tests it asked for a human check instead of inventing values. An earlier unseen set gave a similar result (`results_holdout_run1.txt`); its wording was then added.
+Three of the four layouts were flagged on every file because the invoice number was not found, so "0 wrong but not flagged" is weak evidence here.
+
+So on a new supplier, expect to add label wording before relying on it. Most failures were blank fields marked CHECK, but scans sometimes gave wrong values, and 2 of 60 tuned scans were wrong without a flag.
+
+After these runs, two bugs were fixed (negative amounts lost their sign; "Date due" was read as the invoice date). The tuned numbers were re-run; the unseen numbers are from before the fix. An earlier unseen set gave a similar result (`results_holdout_run1.txt`); its wording was then added.
 
 Full per-field numbers and every error are in the `results_*.txt` files. To reproduce:
 
 ```
-python make_samples.py && python evaluate.py dev
-python holdout_layouts.py && python evaluate.py holdout
+python make_samples.py
+python evaluate.py dev
+python holdout_layouts.py
+python evaluate.py holdout
 pytest
 ```
 

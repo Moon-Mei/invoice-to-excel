@@ -24,7 +24,7 @@ LABELS = {
     "total": ["total amount due", "amount due", "grand total", "balance due", "total due", "total payable", "amount payable", "total incl vat", "total incl tax", "total including vat", "total including tax", "invoice total", "total"],
 }
 # Text that contains a label word but is something else.
-NOT_LABELS = ["due date", "tax id", "vat no", "vat number", "vat id", "vat reg", "tax number", "gst no", "tax invoice"]
+NOT_LABELS = ["due date", "date due", "tax id", "vat no", "vat number", "vat id", "vat reg", "tax number", "gst no", "tax invoice"]
 
 
 @lru_cache(maxsize=1)
@@ -89,13 +89,17 @@ def pages(data, filename):
 
 def parse_amount(text):
     text = re.sub(r"\d+([.,]\d+)?\s*%", " ", text)
-    found = re.findall(r"\d{1,3}(?:[,. ]\d{3})+(?:[.,]\d{2})?(?!\d)|\d+(?:[.,]\d{2})?(?!\d)", text)
+    # Formats outside these (1,234.5) give None rather than a wrong number.
+    found = list(re.finditer(r"(?<![\d.,])(?:\d{1,3}(?:[,. ]\d{3})+|\d+)(?:[.,]\d{2})?(?![.,]?\d)", text))
     if not found:
         return None
-    raw = found[-1].replace(" ", "")
+    before = text[:found[-1].start()]
+    negative = re.search(r"(-|\()\s*(?:[$€£]|USD|EUR|GBP)?\s*$", before)  # credit notes
+    raw = found[-1][0].replace(" ", "")
     cents = re.search(r"[.,](\d{2})$", raw)
     whole = re.sub(r"[.,]", "", raw[:-3] if cents else raw)
-    return Decimal(f"{whole}.{cents.group(1) if cents else '00'}")
+    value = Decimal(f"{whole}.{cents.group(1) if cents else '00'}")
+    return -value if negative else value
 
 
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}

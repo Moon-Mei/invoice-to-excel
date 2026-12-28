@@ -1,4 +1,4 @@
-"""Blind holdout set: four invoice layouts the extractor was not tuned on."""
+"""Former held-out set (run 1), since used for tuning."""
 from io import BytesIO
 
 from reportlab.lib.pagesizes import A4
