@@ -17,11 +17,11 @@ MONEY = ("subtotal", "tax", "total")
 
 # Earlier in a list = preferred.
 LABELS = {
-    "invoice_number": ["invoice number", "invoice no", "invoice #", "invoice num", "inv no", "bill no", "invoice id", "reference no"],
-    "date": ["invoice date", "date of issue", "issue date", "issued on", "bill date", "date"],
-    "subtotal": ["subtotal", "sub total", "net amount", "net total", "amount before tax", "total before tax"],
+    "invoice_number": ["invoice number", "invoice no", "invoice #", "invoice num", "inv no", "bill no", "bill number", "invoice id", "invoice ref", "reference no", "reference number", "document number", "document no"],
+    "date": ["invoice date", "date of issue", "issue date", "issued on", "bill date", "billing date", "date"],
+    "subtotal": ["subtotal", "sub total", "net amount", "net total", "amount before tax", "total before tax", "total excl vat", "total excl tax", "total excluding vat", "total excluding tax", "sum of items"],
     "tax": ["sales tax", "tax amount", "vat amount", "vat", "gst", "tax"],
-    "total": ["total amount due", "amount due", "grand total", "balance due", "total due", "total payable", "invoice total", "total"],
+    "total": ["total amount due", "amount due", "grand total", "balance due", "total due", "total payable", "amount payable", "total incl vat", "total incl tax", "total including vat", "total including tax", "invoice total", "total"],
 }
 # Text that contains a label word but is something else.
 NOT_LABELS = ["due date", "tax id", "vat no", "vat number", "vat id", "vat reg", "tax number", "gst no", "tax invoice"]
@@ -124,8 +124,10 @@ def parse_date(text):
 
 
 def parse_number(text):
+    if re.search(r"\$|€|£|\d[.,]\d{2}(?!\d)", text):
+        return None  # money next to the label is not its number
     for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9\-/_.]*", text):
-        if any(c.isdigit() for c in token):
+        if len(token) >= 3 and any(c.isdigit() for c in token):
             return token.rstrip(".")
     return None
 
@@ -140,6 +142,7 @@ def _squash(text):
 
 def _find_label(text):
     """Return (field, label, rest_of_text) for the label that starts this segment."""
+    text = re.sub(r"^[^/:\d]{0,20}/\s*(?=(invoice|bill)\b)", "", text, flags=re.IGNORECASE)  # "Our ref / Invoice #"
     squashed = _squash(text)  # OCR often drops the spaces inside labels
     if any(squashed.startswith(_squash(n)) for n in NOT_LABELS):
         return None
@@ -187,7 +190,7 @@ def _vendor(segs):
         text, x0, top = s[0], s[1], s[2]
         return (top < page_bottom / 2 and len(re.findall(r"[A-Za-z]", text)) >= 3
                 and not _find_label(text) and parse_date(text) is None
-                and not re.match(r"\s*(tax\s*)?invoice\b|\s*receipt\b|\s*(bill(ed)?|ship)\s*to|\s*page\b", text, re.IGNORECASE)
+                and not re.match(r"\s*(tax\s*)?invoice\b|\s*receipt\b|\s*statement|\s*(bill(ed)?|ship)\s*to|\s*page\b", text, re.IGNORECASE)
                 and not any(0 <= top - b[2] < (b[4] - b[2]) * 6 and abs(x0 - b[1]) < 60 for b in bill_to))
 
     candidates = [s for s in segs if usable(s)]
