@@ -154,4 +154,4 @@ def draw(inv, layout_index) -> bytes:
 
 
 if __name__ == "__main__":
-    build("holdout", draw, 4, 15, seed=2)  # was held-out run 1, now tuning data
+    build("dev2", draw, 4, 15, seed=2)  # held-out run 1, now tuning data

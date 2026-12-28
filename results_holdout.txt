@@ -1,35 +1,114 @@
 [digital] 60 files
-  invoice_number  60/60 = 100.0%
-  date            60/60 = 100.0%
-  vendor          58/60 = 96.7%
-  subtotal        60/60 = 100.0%
+  invoice_number  15/60 = 25.0%
+  date            45/60 = 75.0%
+  vendor          60/60 = 100.0%
+  subtotal        30/60 = 50.0%
   tax             60/60 = 100.0%
-  total           60/60 = 100.0%
-  all six right   58/60 = 96.7%
-  silent errors   2
-  wrong totals flagged 8/8
+  total           45/60 = 75.0%
+  all six right   15/60 = 25.0%
+  silent errors   0
+  wrong totals flagged 6/6
   correct invoices flagged anyway 0
 [scan] 60 files
-  invoice_number  60/60 = 100.0%
-  date            55/60 = 91.7%
-  vendor          56/60 = 93.3%
-  subtotal        60/60 = 100.0%
-  tax             60/60 = 100.0%
-  total           60/60 = 100.0%
-  all six right   51/60 = 85.0%
-  silent errors   3
-  wrong totals flagged 8/8
+  invoice_number  15/60 = 25.0%
+  date            45/60 = 75.0%
+  vendor          53/60 = 88.3%
+  subtotal        25/60 = 41.7%
+  tax             56/60 = 93.3%
+  total           45/60 = 75.0%
+  all six right   15/60 = 25.0%
+  silent errors   0
+  wrong totals flagged 6/6
   correct invoices flagged anyway 0
 
 Errors:
-l3_06_digital.pdf SILENT: vendor='Fernway Garden' want 'Fernway Garden Center'
-l3_07_digital.pdf SILENT: vendor='Fernway Garden' want 'Fernway Garden Center'
-l0_09_scan.pdf flagged: vendor='Blue HarborSupplies' want 'Blue Harbor Supplies'
-l1_06_scan.pdf SILENT: vendor='Blue HarborSupplies' want 'Blue Harbor Supplies'
-l2_00_scan.pdf flagged: date=None want '2025-09-17'
-l2_01_scan.pdf flagged: date=None want '2025-03-03'
-l2_02_scan.pdf flagged: date=None want '2025-12-11'
-l2_03_scan.pdf flagged: date=None want '2025-11-03'
-l2_08_scan.pdf flagged: date=None want '2025-08-01'
-l3_06_scan.pdf SILENT: vendor='Fernway  Garden' want 'Fernway Garden Center'
-l3_07_scan.pdf SILENT: vendor='Fernway  Garden' want 'Fernway Garden Center'
+l1_00_digital.pdf flagged: invoice_number=None want 'A-450524', date=None want '2025-05-07', subtotal=None want '3024.06', total=None want '3326.47'
+l1_01_digital.pdf flagged: invoice_number=None want 'SI-331247', date=None want '2026-03-07', subtotal=None want '2871.57', total=None want '3158.73'
+l1_02_digital.pdf flagged: invoice_number=None want 'SI-130127', date=None want '2026-11-10', subtotal=None want '927.23', total=None want '1019.95'
+l1_03_digital.pdf flagged: invoice_number=None want 'SI-924237', date=None want '2026-01-20', subtotal=None want '2418.03', total=None want '2538.93'
+l1_04_digital.pdf flagged: invoice_number=None want 'SI-190186', date=None want '2025-03-21', subtotal=None want '2703.52', total=None want '2838.70'
+l1_05_digital.pdf flagged: invoice_number=None want 'A-885581', date=None want '2025-06-14', subtotal=None want '1157.70', total=None want '1250.32'
+l1_06_digital.pdf flagged: invoice_number=None want 'INV-154674', date=None want '2026-08-23', subtotal=None want '2930.03', total=None want '3164.43'
+l1_07_digital.pdf flagged: invoice_number=None want 'INV-439741', date=None want '2026-05-07', subtotal=None want '2234.82', total=None want '2413.61'
+l1_08_digital.pdf flagged: invoice_number=None want 'A-254851', date=None want '2025-07-14', subtotal=None want '2057.58', total=None want '2160.46'
+l1_09_digital.pdf flagged: invoice_number=None want 'INV-374986', date=None want '2026-04-09', subtotal=None want '1046.87', total=None want '1094.21'
+l1_10_digital.pdf flagged: invoice_number=None want 'SI-335300', date=None want '2025-05-03', subtotal=None want '1129.87', total=None want '1355.84'
+l1_11_digital.pdf flagged: invoice_number=None want 'A-696102', date=None want '2026-11-24', subtotal=None want '2218.38', total=None want '2440.22'
+l1_12_digital.pdf flagged: invoice_number=None want 'SI-477302', date=None want '2025-05-07', subtotal=None want '3966.34', total=None want '4362.97'
+l1_13_digital.pdf flagged: invoice_number=None want 'A-284999', date=None want '2026-01-28', subtotal=None want '973.33', total=None want '1168.00'
+l1_14_digital.pdf flagged: invoice_number=None want 'INV-159945', date=None want '2025-10-04', subtotal=None want '2847.05', total=None want '3131.76'
+l2_00_digital.pdf flagged: invoice_number=None want 'INV-911760', subtotal=None want '1504.98'
+l2_01_digital.pdf flagged: invoice_number=None want 'SI-665839', subtotal=None want '3879.80'
+l2_02_digital.pdf flagged: invoice_number=None want 'SI-969390', subtotal=None want '3116.16'
+l2_03_digital.pdf flagged: invoice_number=None want 'A-846865', subtotal=None want '952.94'
+l2_04_digital.pdf flagged: invoice_number=None want 'A-522289', subtotal=None want '647.55'
+l2_05_digital.pdf flagged: invoice_number=None want 'A-470495', subtotal=None want '2008.15'
+l2_06_digital.pdf flagged: invoice_number=None want 'SI-29817', subtotal=None want '1787.91'
+l2_07_digital.pdf flagged: invoice_number=None want 'INV-954106', subtotal=None want '390.56'
+l2_08_digital.pdf flagged: invoice_number=None want 'A-828604', subtotal=None want '2026.93'
+l2_09_digital.pdf flagged: invoice_number=None want 'SI-95932', subtotal=None want '1595.82'
+l2_10_digital.pdf flagged: invoice_number=None want 'INV-401884', subtotal=None want '1981.06'
+l2_11_digital.pdf flagged: invoice_number=None want 'A-841633', subtotal=None want '3325.18'
+l2_12_digital.pdf flagged: invoice_number=None want 'SI-885636', subtotal=None want '777.67'
+l2_13_digital.pdf flagged: invoice_number=None want 'INV-862855', subtotal=None want '1119.66'
+l2_14_digital.pdf flagged: invoice_number=None want 'SI-335407', subtotal=None want '1995.05'
+l3_00_digital.pdf flagged: invoice_number=None want 'A-234573'
+l3_01_digital.pdf flagged: invoice_number=None want 'INV-487721'
+l3_02_digital.pdf flagged: invoice_number=None want 'INV-352486'
+l3_03_digital.pdf flagged: invoice_number=None want 'A-508710'
+l3_04_digital.pdf flagged: invoice_number=None want 'INV-362536'
+l3_05_digital.pdf flagged: invoice_number=None want 'SI-391679'
+l3_06_digital.pdf flagged: invoice_number=None want 'SI-22870'
+l3_07_digital.pdf flagged: invoice_number=None want 'SI-573538'
+l3_08_digital.pdf flagged: invoice_number=None want 'SI-260389'
+l3_09_digital.pdf flagged: invoice_number=None want 'SI-180087'
+l3_10_digital.pdf flagged: invoice_number=None want 'INV-868802'
+l3_11_digital.pdf flagged: invoice_number=None want 'A-190928'
+l3_12_digital.pdf flagged: invoice_number=None want 'INV-520258'
+l3_13_digital.pdf flagged: invoice_number=None want 'A-177206'
+l3_14_digital.pdf flagged: invoice_number=None want 'A-409803'
+l1_00_scan.pdf flagged: invoice_number=None want 'A-450524', date=None want '2025-05-07', vendor='Cedar&PineStudio' want 'Cedar & Pine Studio', subtotal=None want '3024.06', total=None want '3326.47'
+l1_01_scan.pdf flagged: invoice_number=None want 'SI-331247', date=None want '2026-03-07', vendor='SummitPrintWorks' want 'Summit Print Works', subtotal=None want '2871.57', total=None want '3158.73'
+l1_02_scan.pdf flagged: invoice_number=None want 'SI-130127', date=None want '2026-11-10', vendor='QuartzData Services' want 'Quartz Data Services', subtotal=None want '927.23', total=None want '1019.95'
+l1_03_scan.pdf flagged: invoice_number=None want 'SI-924237', date=None want '2026-01-20', vendor='Cedar& PineStudio' want 'Cedar & Pine Studio', subtotal=None want '2418.03', total=None want '2538.93'
+l1_04_scan.pdf flagged: invoice_number=None want 'SI-190186', date=None want '2025-03-21', subtotal=None want '2703.52', total=None want '2838.70'
+l1_05_scan.pdf flagged: invoice_number=None want 'A-885581', date=None want '2025-06-14', vendor='SummitPrintWorks' want 'Summit Print Works', subtotal=None want '1157.70', total=None want '1250.32'
+l1_06_scan.pdf flagged: invoice_number=None want 'INV-154674', date=None want '2026-08-23', vendor='QuartzDataServices' want 'Quartz Data Services', subtotal=None want '2930.03', total=None want '3164.43'
+l1_07_scan.pdf flagged: invoice_number=None want 'INV-439741', date=None want '2026-05-07', subtotal=None want '2234.82', total=None want '2413.61'
+l1_08_scan.pdf flagged: invoice_number=None want 'A-254851', date=None want '2025-07-14', subtotal=None want '2057.58', total=None want '2160.46'
+l1_09_scan.pdf flagged: invoice_number=None want 'INV-374986', date=None want '2026-04-09', subtotal=None want '1046.87', total=None want '1094.21'
+l1_10_scan.pdf flagged: invoice_number=None want 'SI-335300', date=None want '2025-05-03', subtotal=None want '1129.87', total=None want '1355.84'
+l1_11_scan.pdf flagged: invoice_number=None want 'A-696102', date=None want '2026-11-24', subtotal=None want '2218.38', total=None want '2440.22'
+l1_12_scan.pdf flagged: invoice_number=None want 'SI-477302', date=None want '2025-05-07', vendor='Blue HarborSupplies' want 'Blue Harbor Supplies', subtotal=None want '3966.34', total=None want '4362.97'
+l1_13_scan.pdf flagged: invoice_number=None want 'A-284999', date=None want '2026-01-28', subtotal=None want '973.33', total=None want '1168.00'
+l1_14_scan.pdf flagged: invoice_number=None want 'INV-159945', date=None want '2025-10-04', subtotal=None want '2847.05', total=None want '3131.76'
+l2_00_scan.pdf flagged: invoice_number=None want 'INV-911760', subtotal=None want '1504.98'
+l2_01_scan.pdf flagged: invoice_number=None want 'SI-665839', subtotal=None want '3879.80'
+l2_02_scan.pdf flagged: invoice_number=None want 'SI-969390', subtotal=None want '3116.16'
+l2_03_scan.pdf flagged: invoice_number=None want 'A-846865', subtotal=None want '952.94'
+l2_04_scan.pdf flagged: invoice_number=None want 'A-522289', subtotal=None want '647.55'
+l2_05_scan.pdf flagged: invoice_number=None want 'A-470495', subtotal=None want '2008.15'
+l2_06_scan.pdf flagged: invoice_number=None want 'SI-29817', subtotal=None want '1787.91'
+l2_07_scan.pdf flagged: invoice_number=None want 'INV-954106', subtotal=None want '390.56'
+l2_08_scan.pdf flagged: invoice_number=None want 'A-828604', subtotal=None want '2026.93'
+l2_09_scan.pdf flagged: invoice_number=None want 'SI-95932', subtotal=None want '1595.82'
+l2_10_scan.pdf flagged: invoice_number=None want 'INV-401884', subtotal=None want '1981.06'
+l2_11_scan.pdf flagged: invoice_number=None want 'A-841633', subtotal=None want '3325.18'
+l2_12_scan.pdf flagged: invoice_number=None want 'SI-885636', subtotal=None want '777.67'
+l2_13_scan.pdf flagged: invoice_number=None want 'INV-862855', subtotal=None want '1119.66'
+l2_14_scan.pdf flagged: invoice_number=None want 'SI-335407', subtotal=None want '1995.05'
+l3_00_scan.pdf flagged: invoice_number=None want 'A-234573'
+l3_01_scan.pdf flagged: invoice_number=None want 'INV-487721'
+l3_02_scan.pdf flagged: invoice_number=None want 'INV-352486'
+l3_03_scan.pdf flagged: invoice_number=None want 'A-508710'
+l3_04_scan.pdf flagged: invoice_number=None want 'INV-362536', subtotal=Decimal('537.00') want '537.10'
+l3_05_scan.pdf flagged: invoice_number=None want 'SI-391679', subtotal=None want '1817.42'
+l3_06_scan.pdf flagged: invoice_number=None want 'SI-22870'
+l3_07_scan.pdf flagged: invoice_number=None want 'SI-573538', subtotal=None want '961.79'
+l3_08_scan.pdf flagged: invoice_number=None want 'SI-260389', subtotal=Decimal('728.00') want '728.07'
+l3_09_scan.pdf flagged: invoice_number=None want 'SI-180087', tax=None want '870.10'
+l3_10_scan.pdf flagged: invoice_number=None want 'INV-868802', tax=None want '463.92'
+l3_11_scan.pdf flagged: invoice_number=None want 'A-190928', tax=None want '272.70'
+l3_12_scan.pdf flagged: invoice_number=None want 'INV-520258', subtotal=Decimal('729.00') want '729.41'
+l3_13_scan.pdf flagged: invoice_number=None want 'A-177206', tax=None want '150.52'
+l3_14_scan.pdf flagged: invoice_number=None want 'A-409803'
